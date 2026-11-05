@@ -455,6 +455,8 @@ details.names{margin:12px 0 0;padding:0;border:0;background:transparent}
       lang: /[\u4e00-\u9fff]/.test(sample) ? 'zh' : 'vi',
       modified: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
     });
+    var now = new Date();
+    epub.forEach(function (p) { p.time = now; });          // ghi giờ hiện tại để Windows hiện cột "Ngày sửa đổi"
     return { chapters: chapters, blob: new Blob(makeZipParts(epub), { type: 'application/epub+zip' }) };
   }
 
@@ -506,7 +508,7 @@ details.names{margin:12px 0 0;padding:0;border:0;background:transparent}
         if (okList.length >= 2) {
           var parts = [];
           for (var k = 0; k < okList.length; k++) {
-            parts.push({ name: okList[k].fileName, data: new Uint8Array(await okList[k].blob.arrayBuffer()) });
+            parts.push({ name: okList[k].fileName, data: new Uint8Array(await okList[k].blob.arrayBuffer()), time: new Date(Date.now() - (okList.length - 1 - k) * 2000) });
           }
           bundleBlob = new Blob(makeZipParts(parts), { type: 'application/zip' });
           download(bundleBlob, 'Các sách epub.zip');

@@ -1012,6 +1012,8 @@ details.names{margin:12px 0 0;padding:0;border:0;background:transparent}
       lang: /[\u4e00-\u9fff]/.test(sample) ? 'zh' : 'vi',
       modified: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
     });
+    var now = new Date();
+    parts.forEach(function (p) { p.time = now; });          // ghi giờ hiện tại để Windows hiện cột "Ngày sửa đổi"
     return new Blob(makeZipParts(parts), { type: 'application/epub+zip' });
   }
   function saveBlob(blob, name) {
@@ -1069,7 +1071,7 @@ details.names{margin:12px 0 0;padding:0;border:0;background:transparent}
       var okList = batchResults.filter(function (r) { return !r.error; });
       if (okList.length >= 2) {
         var parts = [];
-        for (var j = 0; j < okList.length; j++) parts.push({ name: okList[j].fileName, data: new Uint8Array(await okList[j].blob.arrayBuffer()) });
+        for (var j = 0; j < okList.length; j++) parts.push({ name: okList[j].fileName, data: new Uint8Array(await okList[j].blob.arrayBuffer()), time: new Date(Date.now() - (okList.length - 1 - j) * 2000) });
         batchBundle = new Blob(makeZipParts(parts), { type: 'application/zip' });
         saveBlob(batchBundle, 'Các sách epub.zip');
         toast('Đang tải 1 file zip gồm ' + okList.length + ' sách');

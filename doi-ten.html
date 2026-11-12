@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đổi tên</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f3f5f2; --panel:#ffffff; --ink:#1d2a27; --muted:#5d6c68; --line:#d5dcd8;
+  --accent:#1f7a68; --accent-ink:#ffffff; --soft:#e2efeb; --warn:#a4452c;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121817; --panel:#1b2422; --ink:#e6eeeb; --muted:#93a39e; --line:#31403c;
+    --accent:#59c3ab; --accent-ink:#0c1b17; --soft:#22332f; --warn:#e58a6f;
+  }
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC",sans-serif;
+  -webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:6px 0 2px;letter-spacing:-.01em}
+h2{font-size:1rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.92rem}
+section,details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:10px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px;margin-top:10px}
+label:first-of-type{margin-top:0}
+.row{display:flex;gap:8px;align-items:stretch}
+input[type=text],input[type=password]{width:100%;font:inherit;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+.zh{font-size:1.4rem}
+.la{font-size:1.3rem}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:10px;padding:10px 14px;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button[disabled]{opacity:.55;cursor:default}
+button:active{transform:translateY(1px)}
+.note{margin:8px 0 0;font-size:.88rem;color:var(--muted);min-height:1.3em}
+.note.warn{color:var(--warn)}
+.hint{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.links .btn{min-height:40px;font-size:.92rem}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tabs a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600}
+.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{width:100%;min-height:46px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--bg)}
+.res .big{font-size:1.35rem;font-weight:600;overflow-wrap:anywhere}
+.res .sm{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.res .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.res .acts button{min-height:40px;padding:6px 12px;flex:1;min-width:max-content}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .15s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.tabs{gap:6px}
+.tabs a{font-size:.9rem;padding:0 4px;line-height:1.2}
+</style>
+</head>
+<body>
+<main>
+  <nav class="tabs" aria-label="Chức năng">
+    <a href="index.html">Tra tên</a>
+    <a href="doi-ten.html" aria-current="page">Đổi tên</a>
+    <a href="chia-chuong.html">Chia chương</a>
+    <a href="tao-epub.html">Tạo EPUB</a>
+  </nav>
+  <h1>Đổi tên</h1>
+  <p class="sub">Gõ một tên, trang gợi ý tên tiếng Trung (chữ Hán, Hán Việt, pinyin) hoặc đoán tên tiếng Anh từ phiên âm tiếng Việt.</p>
+
+  <details id="settings">
+    <summary>Cài đặt Gemini</summary>
+    <label for="key">Key Gemini (lấy ở Google AI Studio)</label>
+    <input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán key vào đây">
+    <label for="model">Tên model</label>
+    <input type="text" id="model" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gemini-2.5-flash">
+    <div class="row" style="margin-top:10px">
+      <button id="saveKey" class="primary" type="button" style="flex:1">Lưu</button>
+      <button id="clearKey" type="button" style="flex:1">Xóa key</button>
+    </div>
+    <p class="hint">Key chỉ lưu trong trình duyệt trên máy này, không nằm trong file. Khi dùng, trang gửi tên bạn nhập và key thẳng tới Google, không qua máy chủ nào khác. Key đã lưu ở trang Tra tên cũng dùng được ở đây.</p>
+  </details>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">Tên cần đổi</h2>
+    <label for="nm">Tên cần đổi</label>
+    <div class="row">
+      <input type="text" id="nm" placeholder="Lạc Mơ Mộng, hoặc li sá" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button id="nmGo" class="primary" type="button">Gợi ý</button>
+    </div>
+    <label for="nmMode">Đổi sang</label>
+    <select id="nmMode">
+      <option value="zh">Tên tiếng Trung (chữ Hán, Hán Việt, pinyin)</option>
+      <option value="en">Tên tiếng Anh (đoán từ phiên âm tiếng Việt)</option>
+    </select>
+    <p id="nmNote" class="note" role="status" aria-live="polite"></p>
+    <div id="nmList"></div>
+    <p class="hint">Đây là gợi ý do AI đưa ra, chỉ để tham khảo khi đặt tên hoặc đoán tên gốc. Bạn nên chọn phương án hợp với truyện của mình.</p>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var KEY_K = 'tratenGeminiKey', MODEL_K = 'tratenGeminiModel';
+  var DEFAULT_MODEL = 'gemini-2.5-flash';
+  var reqId = 0, ctrl = null, debounce = null;
+  var mem = {};
+
+  function store(k, v){ mem[k] = v; try{ if(v) localStorage.setItem(k, v); else localStorage.removeItem(k); }catch(e){} }
+  function load(k){ try{ var v = localStorage.getItem(k); if(v !== null) return v; }catch(e){} return mem[k] || ''; }
+
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._h); toast._h = setTimeout(function(){t.classList.remove('on')}, 1400);
+  }
+
+  function copy(text){
+    if(!text){ toast('Chưa có gì để copy'); return; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      toast(ok ? 'Đã copy' : 'Không copy được, hãy chọn và copy tay');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast('Đã copy')}, fallback);
+    } else fallback();
+  }
+
+  /* Cài đặt */
+  $('key').value = load(KEY_K);
+  $('model').value = load(MODEL_K);
+  if(!load(KEY_K)) $('settings').open = true;
+  $('saveKey').addEventListener('click', function(){
+    var k = $('key').value.trim(), m = $('model').value.trim();
+    if(!k){ toast('Chưa nhập key'); return; }
+    store(KEY_K, k); store(MODEL_K, m);
+    $('settings').open = false; toast('Đã lưu');
+  });
+  $('clearKey').addEventListener('click', function(){
+    store(KEY_K, ''); $('key').value = ''; toast('Đã xóa key');
+  });
+
+  /* ===== Đổi tên sang tiếng Trung hoặc tiếng Anh (gợi ý bằng Gemini) ===== */
+  var nm = $('nm'), nmGo = $('nmGo'), nmNote = $('nmNote'), nmReq = 0;
+  function nmSetNote(msg, warn){ nmNote.textContent = msg || ''; nmNote.className = 'note' + (warn ? ' warn' : ''); }
+
+  function promptZh(t){
+    return 'Người dùng đang đặt tên cho nhân vật trong truyện kiểu Trung Quốc. Tên đưa vào: "' + t + '".\n'
+      + 'Hãy gợi ý 4 tên tiếng Trung phù hợp. Quy tắc: nếu tên đưa vào đã là âm Hán Việt (ví dụ "Lạc Y Mộng") thì giữ đúng âm Hán Việt đó và chọn chữ Hán hay nhất cho từng âm, '
+      + 'có thể thêm 1 đến 2 phương án chữ Hán khác cho cùng âm. Nếu tên là từ thuần Việt hoặc có ý nghĩa (ví dụ "Lạc Mơ Mộng") thì chuyển sang tên Hán Việt nghe tự nhiên theo ý nghĩa hoặc theo âm. '
+      + 'Mỗi gợi ý gồm: "han" (chữ Hán giản thể), "hanviet" (âm Hán Việt, viết hoa chữ cái đầu mỗi chữ), "pinyin" (có dấu thanh, viết hoa chữ cái đầu mỗi chữ), '
+      + '"meaning" (ý nghĩa ngắn bằng tiếng Việt, tối đa 15 chữ). Xếp từ phù hợp nhất đến ít phù hợp nhất.\n'
+      + 'Chỉ trả về JSON dạng: {"items":[{"han":"","hanviet":"","pinyin":"","meaning":""}]}';
+  }
+  function promptEn(t){
+    return 'Đây là tên người nước ngoài được viết theo phiên âm hoặc cách đọc tiếng Việt: "' + t + '".\n'
+      + 'Hãy đoán tên gốc tiếng Anh (hoặc tên Latin) có khả năng nhất, tối đa 4 phương án, xếp từ khả năng cao đến thấp. '
+      + 'Mỗi phương án gồm "name" (tên gốc, viết hoa chữ cái đầu mỗi chữ) và "note" (ghi chú ngắn bằng tiếng Việt về cách đọc hoặc cách viết khác, tối đa 15 chữ).\n'
+      + 'Chỉ trả về JSON dạng: {"items":[{"name":"","note":""}]}';
+  }
+
+  function nmAsk(promptText, cb){
+    var key = load(KEY_K);
+    if(!key){ $('settings').open = true; $('key').focus(); cb({msg:'Cần nhập key Gemini ở phần Cài đặt trước.'}); return; }
+    var model = load(MODEL_K) || DEFAULT_MODEL;
+    var c = new AbortController(), timer = setTimeout(function(){ try{ c.abort(); }catch(e){} }, 30000);
+    var cfg = {temperature: 0.4, responseMimeType: 'application/json', maxOutputTokens: 800};
+    if(/gemini-2\.5|gemini-3\.[78]-flash/.test(model)) cfg.thinkingConfig = {thinkingBudget: 0};
+    fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'x-goog-api-key': key},
+      body: JSON.stringify({contents: [{parts: [{text: promptText}]}], generationConfig: cfg}),
+      signal: c.signal
+    }).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(j){ return {status:r.status, ok:r.ok, body:j}; });
+    }).then(function(res){
+      clearTimeout(timer);
+      if(!res.ok){
+        var msg = (res.body && res.body.error && res.body.error.message) || '';
+        if(res.status === 400 && /key/i.test(msg)) cb({msg:'Key không đúng, kiểm tra lại ở Cài đặt.'});
+        else if(res.status === 401 || res.status === 403) cb({msg:'Key bị từ chối. Kiểm tra key hoặc quyền truy cập.'});
+        else if(res.status === 404) cb({msg:'Không tìm thấy model "' + model + '". Sửa tên model ở Cài đặt.'});
+        else if(res.status === 429) cb({msg:'Đã chạm giới hạn số lần dùng. Đợi một lát rồi thử lại.'});
+        else cb({msg:'Lỗi ' + res.status + (msg ? ': ' + msg : '')});
+        return;
+      }
+      var text = '';
+      try{ text = res.body.candidates[0].content.parts[0].text; }catch(e){}
+      var data = null, m = (text || '').match(/\{[\s\S]*\}/);
+      if(m){ try{ data = JSON.parse(m[0]); }catch(e){} }
+      if(!data || !Array.isArray(data.items) || !data.items.length){ cb({msg:'Không đọc được kết quả, thử bấm Gợi ý lại.'}); return; }
+      cb(null, data.items);
+    }).catch(function(err){
+      clearTimeout(timer);
+      cb({msg: (err && err.name === 'AbortError') ? 'Đợi quá lâu, bấm Gợi ý lại.' : 'Không kết nối được tới Gemini. Kiểm tra mạng rồi thử lại.'});
+    });
+  }
+
+  function s(v, n){ return String(v == null ? '' : v).replace(/\s+/g,' ').trim().slice(0, n || 80); }
+  function addBtn(box, label, fn, primary){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+    if(primary) b.className = 'primary';
+    b.addEventListener('click', fn); box.appendChild(b);
+  }
+  function nmRender(mode, items){
+    var box = $('nmList'); box.innerHTML = '';
+    items.slice(0, 5).forEach(function(it){
+      var card = document.createElement('div'); card.className = 'res';
+      var big = document.createElement('div'); big.className = 'big';
+      var sm = document.createElement('div'); sm.className = 'sm';
+      var acts = document.createElement('div'); acts.className = 'acts';
+      if(mode === 'zh'){
+        var han = s(it.han, 20), hv = s(it.hanviet, 40), py = s(it.pinyin, 50), mean = s(it.meaning, 100);
+        if(!han && !hv) return;
+        big.textContent = han; big.lang = 'zh';
+        sm.textContent = hv + (py ? ' · ' + py : '') + (mean ? ' · ' + mean : '');
+        card.appendChild(big); card.appendChild(sm);
+        addBtn(acts, 'Copy Hán Việt', function(){ copy(hv); }, true);
+        addBtn(acts, 'Copy chữ Hán', function(){ copy(han); });
+        addBtn(acts, 'Copy ' + han + '=' + hv, function(){ copy(han + '=' + hv); });
+      } else {
+        var name = s(it.name, 60), note2 = s(it.note, 100);
+        if(!name) return;
+        big.textContent = name; sm.textContent = note2;
+        card.appendChild(big); if(note2) card.appendChild(sm);
+        addBtn(acts, 'Copy', function(){ copy(name); }, true);
+      }
+      card.appendChild(acts); box.appendChild(card);
+    });
+    if(!box.children.length) nmSetNote('Không có gợi ý nào dùng được, thử bấm Gợi ý lại.', true);
+  }
+
+  function nmRun(){
+    var t = s(nm.value, 60);
+    if(!t){ toast('Nhập tên cần đổi trước'); nm.focus(); return; }
+    var mode = $('nmMode').value, my = ++nmReq, t0 = Date.now();
+    nmGo.disabled = true; nmSetNote('Đang nghĩ tên...'); $('nmList').innerHTML = '';
+    nmAsk(mode === 'zh' ? promptZh(t) : promptEn(t), function(err, items){
+      if(my !== nmReq) return;
+      nmGo.disabled = false;
+      if(err){ nmSetNote(err.msg, true); return; }
+      nmRender(mode, items);
+      if($('nmList').children.length) nmSetNote('Có ' + $('nmList').children.length + ' gợi ý (' + ((Date.now() - t0) / 1000).toFixed(1) + ' giây).');
+    });
+  }
+  nmGo.addEventListener('click', nmRun);
+  nm.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); nmRun(); } });
+
+  /* Mở nhanh từ vBook: ...doi-ten.html?q=Lạc Mơ Mộng (thêm &m=en để đổi sang tiếng Anh) */
+  try{
+    var p = new URLSearchParams(location.search);
+    if(p.get('q')){ nm.value = p.get('q'); if(p.get('m') === 'en') $('nmMode').value = 'en'; nmRun(); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
